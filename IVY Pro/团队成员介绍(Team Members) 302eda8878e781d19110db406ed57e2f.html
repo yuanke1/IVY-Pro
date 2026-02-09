@@ -1,0 +1,715 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>团队成员介绍(Team Members)</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="302eda88-78e7-81d1-9110-db406ed57e2f" class="page sans"><header><div class="page-header-icon undefined"><span class="icon">🧑‍🎓</span></div><h1 class="page-title" dir="auto">团队成员介绍(Team Members)</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-80e2-acb2-de03354cce87"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-80c3-ab36-ffd4f5c5c8f9" class="">Claire - 北美top30博士在读</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-8037-bbd3-ce6fd3a09149"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8072-ad1a-fe1dde1ad649" class="bulleted-list"><li style="list-style-type:disc">定位：多方向专业文书顾问、超水平文书创作</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80a7-9900-fd4983008f7a" class="bulleted-list"><li style="list-style-type:disc">个人情况：顶级211经济+高翻双学位本科，芝加哥大学-社会定量分析硕士，北美top30博士在读。GPA3.9+、雅思8、GRE330+。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80c7-a5f2-c4e7aea6dec1" class="bulleted-list"><li style="list-style-type:disc">海外经历：芝加哥大学 Summer school- Financial Math<br/>香港科技大学 Research Assistant</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8064-80e2-d448d35a7313" class="bulleted-list"><li style="list-style-type:disc">获奖证书：美赛M奖，Kaggle银&amp;铜，Catti国家口笔译证书。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80c3-a9e4-d391ab85f292" class="bulleted-list"><li style="list-style-type:disc">实践经历：多段社科、数据类科研与论文发表，多段金融实习经历。</li></ul></div></div></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-803f-b68a-d7a73a391971"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-80d1-a427-c20bc8a704bf" class="">Whales - 北美CS PHD在读</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-808d-addf-f63d7ca30739"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-805b-ab68-d2370b34dc5e" class="bulleted-list"><li style="list-style-type:disc">定位：理工科专业文书顾问、超水平文书创作</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-807f-ac08-eafb00a4eaa2" class="bulleted-list"><li style="list-style-type:disc">个人情况：985数据科学本科，北美top50CS博士在读，雅思8、<br/>GRE330+.</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8009-b1d5-c6a30dc738c1" class="bulleted-list"><li style="list-style-type:disc">实践经历：多段算法方向科研与论文发表，多段金融数据分析、互联网大厂方向经历。背景提升方向包括学术路线、业界路线全覆盖，理工科超强文书创作。</li></ul></div></div></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-8060-b9ba-f33a9e4ef571"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-802e-8f7a-c163095ae0d8" class="">Neil - 加州大学伯克利分校 统计硕士</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-80ad-9a49-f748c9419ffb"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8017-82be-eb1b51e18860" class="bulleted-list"><li style="list-style-type:disc">定位：背景提升顾问＋背景规划＋笔面辅导（求职/升学）</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8057-a91f-d86b6a207d46" class="bulleted-list"><li style="list-style-type:disc">个人情况：顶级211数据科学本科，UCB统计硕士，PEVC投资分析师。GPA 3.9+、雅思7.5、GRE330+。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8059-9337-c94440ea610f" class="bulleted-list"><li style="list-style-type:disc">实践经历：多段金融科技、数据科学相关科研。多段top券商投行研究所，公募基金权益研究，topVC，头部互联网大厂商分实习经验。熟悉各类求职策略，擅长根据学院背景进行职业规划。</li></ul></div></div></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-800e-adf6-d88f111c99fd"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-8055-8bcd-fa51349054fd" class="">Calvin - 加州大学伯克利分校 运筹硕士</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-80cd-88e8-d9c0f5862766"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-806a-8420-feed3c158bff" class="bulleted-list"><li style="list-style-type:disc">定位：多方向专业文书顾问、超水平文书创作</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80c1-a502-c2a91be5d12a" class="bulleted-list"><li style="list-style-type:disc">个人情况：Top30美本三专业（应用数学、统计与数据科学、心理学）3.9+GPA毕业，UCBI业工程与运筹学硕士，GRE330+。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-806b-a99a-cb813ba9e796" class="bulleted-list"><li style="list-style-type:disc">实践经历：八年留美经验，地道文书撰写，现工作于爱尔兰。多段数据科学方向、心理学方向相关科研。多段北美大厂数据分析经验。</li></ul></div></div></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-80ea-b942-f07c2a8df11d"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-80da-b7c9-e4b16652424c" class="">Gloria- 加州大学伯克利分校 运筹硕士</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-80ea-8ff8-e2aef3f29de4"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80e3-9531-c1d4d87e099e" class="bulleted-list"><li style="list-style-type:disc">定位：多方向咨询顾问＋背景规划</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8051-8fa7-de6f72cf4821" class="bulleted-list"><li style="list-style-type:disc">个人情况：中外合办金融数学本，UCB运筹硕，互金运营。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8096-a9bc-d55928777c65" class="bulleted-list"><li style="list-style-type:disc">获奖经历：本科期间President’s Roll，院长推荐奖学金，多次一等奖学金。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8021-b70b-cb0cd7adeaa2" class="bulleted-list"><li style="list-style-type:disc">海外经历：香港大学 Summer School- Data Science。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80e9-a2e6-ca888d02062e" class="bulleted-list"><li style="list-style-type:disc">实践经历：多段数据科学/金融工程相关项目。</li></ul></div></div></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-801c-99a8-fb0e52d30714"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-8081-9c91-e89ce0fdad8a" class="">Jonathan-密歇根大学安娜堡分校 电子计算机工程硕士</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-804a-8f63-e3566157ea13"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80f3-9367-dda12482bd04" class="bulleted-list"><li style="list-style-type:disc">定位：理工科咨询顾问＋背景规划提升＋笔面辅导</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8090-81cc-e35e84ba8b82" class="bulleted-list"><li style="list-style-type:disc">个人情况：浙江大学信息工程本科，Umich电子计算机工程硕士。<br/>GPA 3.95、雅思7、GRE 325+。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80ae-a46c-eccf8ae70df5" class="bulleted-list"><li style="list-style-type:disc">获奖经历：政府奖学金（6%）、国家人才培养基地二等奖、全国数学竞赛三等奖、浙江省物理竞赛二等奖、学业优秀学生、学生创新创业奖等。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80f0-b4dc-ca4c1283f571" class="bulleted-list"><li style="list-style-type:disc">实践经历：多篇AI顶刊科研论文发表、多段互联网大厂计算机相关实习。背景提升方向包括学术路线、业界路线全覆盖，工科王牌顾问。</li></ul></div></div></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-8154-9a5e-ebbcbb9d0036"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-81b5-aebb-e0f879ad0adb" class="">Patrick - 纽约大学 计算机工程硕士</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-8161-ae46-e406a31aa521"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-806a-ae8b-fcf0e9595381" class="bulleted-list"><li style="list-style-type:disc">定位：咨询顾问+DIY申请＋超级逆袭＋超精准选校定位</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80b6-9e48-d9f7a3bba054" class="bulleted-list"><li style="list-style-type:disc">个人情况：中外合办金融数学本科，纽约大学-计算机工程硕士，互金风控策略分析师。同时成功DIY申请到：西北大学-信息技术硕士、康奈尔大学-健康信息学硕士。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80c5-88d2-e4b85ed0534f" class="bulleted-list"><li style="list-style-type:disc">海外经历：牛津大学 Summer School- Machine Learning</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8024-bb85-fdfbbf9fca1d" class="bulleted-list"><li style="list-style-type:disc"> 实践经历：IEEE论文发表；多段计算机相关科研、多段互联网大厂数据分析相关实习。</li></ul></div></div></figure></div><div style="display:contents" dir="ltr"><figure class="block-color-default_background callout" style="white-space:pre-wrap;display:flex" id="302eda88-78e7-80af-98f2-f463e5bc2aa0"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><h1 id="302eda88-78e7-80f2-aa70-ecfc90af1f68" class="">Skyler - 西北大学 整合营销传播硕士</h1></div><div style="display:contents" dir="auto"><hr id="302eda88-78e7-800b-9445-d1e2cf62c031"/></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80be-8048-d6a8714519ce" class="bulleted-list"><li style="list-style-type:disc">定位：咨询顾问＋传媒精准选校定位＋高水平传媒类文书创作</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-801a-a393-d1f2db5f6b07" class="bulleted-list"><li style="list-style-type:disc">个人情况：中外合办公共关系与广告本，西北大学-整合营销传播硕士，北美广告公司品牌运营。雅思7.5+，全球传媒专业DIY申请大满贯，跨专业申请拿到名校商科硕士offer （Upenn /NUS /UCL等）。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8078-bf60-e9ef70b4e599" class="bulleted-list"><li style="list-style-type:disc">获奖经历：多次获得本科院校一等奖学金。</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-80eb-9dfd-c150b68c572e" class="bulleted-list"><li style="list-style-type:disc">实践经历：多段广告传媒相关实习，以及多段传媒相关经验。现工作于美国广告公司。</li></ul></div></div></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-80a0-8bee-cd97c5dc38c2" class="">
+</p></div><div style="display:contents" dir="auto"><div><div style="display:contents" dir="auto"><p id="302eda88-78e7-803e-b315-d3c10b63f391" class="">
+</p></div></div></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

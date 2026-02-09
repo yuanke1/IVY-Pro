@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>突破后训练瓶颈？Meta超级智能实验室又一力作：CaT解决RL监督难题</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="302eda88-78e7-8186-8b72-e7cbe59ebc96" class="page sans"><header><h1 class="page-title" dir="auto">突破后训练瓶颈？Meta超级智能实验室又一力作：CaT解决RL监督难题</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created Date</th><td><time>@2026年2月9日 14:01</time></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/link_gray.svg" style="width:14px;height:14px;display:block"/></span>URL</th><td><a href="https://mp.weixin.qq.com/s/_WK8Vn3bhtrbqePsanKYEQ" class="url-value">https://mp.weixin.qq.com/s/_WK8Vn3bhtrbqePsanKYEQ</a></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>状态</th><td><span class="status-value"><div class="status-dot"></div>待整理</span></td></tr><tr class="property-row property-row-text"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/description_gray.svg" style="width:14px;height:14px;display:block"/></span>简介</th><td>CaT（Compute as Teacher）方法通过将推理计算转化为监督信号，解决了后训练中缺乏标注的问题，显著提升了多个模型的性能。该方法适用于不可验证的任务，如临床和创意写作，利用模型自身的推理过程生成高质量的监督信号。实验表明，CaT-RL在处理不可验证输出时表现优于传统的监督微调方法，并且自拟评分标准在奖励生成中有效。</td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>类型</th><td><span class="selected-value select-value-color-red">文章</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="302eda88-78e7-8139-8d36-edcf806f456b" class=""><strong>机器之心编辑部</strong></p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8121-8cff-d2309d086ce9" class="">在 AI 领域，大家通常采取后训练方式来让模型获取专项技能。然而后训练一般依赖带有标注参考的监督微调，或通过可验证的程序化检查器提供奖励。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81d6-8ca2-fe0ea0cf0934" class="">这就带来一些问题，目前许多有价值的任务可能同时缺乏这两种资源。例如在不可验证的场景中（临床、自由对话和创意写作），可能存在多个有效答案，确定性规则检查难以实施。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8180-8c30-e3125b818636" class="">在这种情况下，实践者往往只能依赖（i）繁琐的标注流程，或（ii）通过另一个 LLM 对自由形式输出进行粗略奖励。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81c6-9a55-ef64862817cf" class="">然而，当后训练缺乏真实标注时，学习信号从何而来？</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-818d-82ff-fb0a7822967a" class="">为了回答这一问题，来自牛津大学、Meta 超级智能实验室等机构的研究者提出设想：</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8169-8c3a-eb9d3aa6ec00" class="">推理计算是否可以替代缺失的监督？</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8102-bfb9-ecbe76071821" class="">本文认为答案是肯定的，他们提出了一种名为 CaT（Compute as Teacher）的方法，核心思想是把推理时的额外计算当作教师信号，在缺乏人工标注或可验证答案时，也能为大模型提供监督信号。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81ef-83f4-c2cb5c1d882f" class="">结果显示，推理时直接应用 CaT显著提升了 Gemma 3 4B、Qwen 3 4B 和 Llama 3.1 8B 的性能，即使在不可验证领域（MATH-500 最高提升 27%；HealthBench 提升 12%）。结合强化学习的CaT（CaT-RL）可进一步获得增益（最高提升 33% 和 30%），训练后的策略甚至能超越初始教师信号。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-8156-a224-c5c8194a06df" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCOmp30k9L2WXOPLZFm9XdLhgYjO2YcaWcrSrGIVBmichkxdrx6YSribqw/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCOmp30k9L2WXOPLZFm9XdLhgYjO2YcaWcrSrGIVBmichkxdrx6YSribqw/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8141-80dc-f9f37d35f673" class="bulleted-list"><li style="list-style-type:disc">论文地址：https://arxiv.org/pdf/2509.14234</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-81d0-a85b-fd05c152ca9b" class="bulleted-list"><li style="list-style-type:disc">论文标题：Compute as Teacher: Turning Inference Compute Into Reference-Free Supervision</li></ul></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81af-9a95-df522d678531" class="">有意思的是，这篇论文作者全部都在 Meta 超级智能实验室做过研究（∗Work done at Meta Superintelligence Labs）。我们不得不感叹，近期，他们发文的频率真是太快了。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8124-83cb-fecfbea3553c" class="">在论文上线的同时，这项研究也引起了大家广泛讨论，有人表示：CaT 解决了 RL 中缺少监督的难题，这是一种优雅的解决方案。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-8144-8f50-d9d9d6afbf37" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCbd7Iy15t3MWzqlNv0ibQkS6vuDb3Te1klju8TAVl35mYhp258fjTvXg/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCbd7Iy15t3MWzqlNv0ibQkS6vuDb3Te1klju8TAVl35mYhp258fjTvXg/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8102-a0ef-e1db4856663e" class="">还有人认为：CaT 的这项研究意义重大，它将计算本身转化为监督。如果将其规模化，可能会改写我们在健康和安全等不可验证领域的强化学习方法。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-817f-9704-e4071de7b1c2" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCuLPiakdEKmP8o77orp3yQoavmgJTUTSKPtW0eoMwmCARE7ibJ9bdqglg/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCuLPiakdEKmP8o77orp3yQoavmgJTUTSKPtW0eoMwmCARE7ibJ9bdqglg/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8110-a066-e1a06375d81f" class="">「对于在验证成本高昂或无法验证的领域来说，这可能是重要的一步。」</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8100-ade2-f85b21706864" class="">方法介绍</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-812d-be49-d6abd7c6ffb5" class="">CaT 流程如下：</p></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-81dc-bdab-dba805d60312" class="bulleted-list"><li style="list-style-type:disc">探索阶段：针对每个输入提示，当前策略生成一组并行推演结果（parallel rollouts）；</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8168-a5bd-dd8ed82edc73" class="bulleted-list"><li style="list-style-type:disc">合成阶段：一个冻结的锚点模型（frozen anchor）（即初始策略，仅作为估计器使用）以这组推演结果为条件，通过整合遗漏、矛盾和不完整的解决方案，合成一个单一的估计参考答案；</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-813f-9e16-db5a6cc0ef9e" class="bulleted-list"><li style="list-style-type:disc">角色分离设计：当前策略负责探索，生成多样化的推演；锚点模型作为稳定的估计器，将额外的推理计算转化为完全源于模型行为的教学信号；</li></ul></div><div style="display:contents" dir="auto"><ul id="302eda88-78e7-8112-ab05-d8cfbca4c717" class="bulleted-list"><li style="list-style-type:disc">计算效率：CaT 复用了强化学习中常见的组推演计算预算（如 GRPO），除已有采样计算外几乎不引入额外开销。</li></ul></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8105-be23-dafd955a9b50" class="">这种方法的核心优势在于：无需人工标注或外部验证器，仅通过模型自身的推理过程就能生成高质量的监督信号，适用于数学推理、医疗咨询、创意写作等缺乏标准答案的任务。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-815b-87d2-c09ba2e64935" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGC5ATD1h7uX4YBFnUFU0y0nxLN6OibAR0VzeFawYqrKApB2xxgNib36zdw/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGC5ATD1h7uX4YBFnUFU0y0nxLN6OibAR0VzeFawYqrKApB2xxgNib36zdw/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8135-8edb-ed26a6f992fb" class="">本文最大创新是将额外的推理计算转化为监督信号，在公式表达上：对于每个输入提示 q，当前策略 在 GRPO 时间步 t 生成一组 G 个并行推演结果 o1:G。然后一个冻结的锚点策略（通常是初始模型）通过整合所有推演结果中的信息，解决遗漏和矛盾，合成一个统一的参考响应 s。最后是奖励生成，分两种场景，将估计的参考响应 s 转化为奖励信号。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-817b-9c44-e2f49ce21216" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCluSSMApSZdibuibiaOS6SEhG9yAwAZUqHw89ZqXM6XBPvQriaMFGvmvsYQ/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCluSSMApSZdibuibiaOS6SEhG9yAwAZUqHw89ZqXM6XBPvQriaMFGvmvsYQ/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-812d-883b-c159f4fdcd4d" class="">此外，本文还通过提供奖励函数来优化模型，使其接近预估参考值，称之为 CaT-RL。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81e0-9926-cceb567c3ca3" class="">对于数学等可验证领域，这很容易。只需检查预估参考答案是否与策略部署的答案相同即可。如果相同，则奖励 +1！</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-811b-ad62-d3362595554e" class="">对于自由聊天等不可验证领域，这要困难得多！因为有很多有效答案…… 所以本文做了一些不同的事情。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81b1-ab84-faf6170f12e6" class="">方法是模型再次查看预估参考值，并生成一个标准列表（一个评估标准），以二进制是 / 否检查表的形式对其进行描述。然后，让 GPT-4o 判断每个策略部署是否满足评估标准，并给予奖励。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-8165-b883-de107f9b2e0f" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCDkn12eZIjETPICpYUXsgLb83uwjy4WlrS0Wo0VtaJvS0akofFKur7Q/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCDkn12eZIjETPICpYUXsgLb83uwjy4WlrS0Wo0VtaJvS0akofFKur7Q/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8195-9909-f7407bef3b9f" class="">实验</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8156-9632-e5e6d266ce3b" class="">本文评估了 Compute as Teacher 的两种模式：CaT 和 CaT-RL，实验涵盖三个模型系列：Gemma 3 4B、Qwen 3 4B 和 Llama 3.1 8B。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-819b-8c81-dbdf57538420" class="">结果 1：CaT-RL 不仅超越了初始策略，其表现也优于 CaT 方法（图 4）。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-8155-bde4-f8cc93dc32de" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCnXJdDSwtttMcm3QFyle9eicJogftGiaMrRCbQH3Yplic0J0VwZNMrjyPQ/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCnXJdDSwtttMcm3QFyle9eicJogftGiaMrRCbQH3Yplic0J0VwZNMrjyPQ/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81bb-8746-ff2fa6fda18b" class="">结果 2：自拟评分标准（Self-proposed rubrics）在不可验证领域可以作为有效奖励。图 5（左）显示，自拟评分标准的表现优于模型评判，并可与人类专家注释相媲美。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-8150-9df0-f0095eee5e89" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCN4tSO9FGGxquWdDgbOkYEnsmjO2KIicIEic4jYpjLZoLxOTqLtbmic3XQ/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCN4tSO9FGGxquWdDgbOkYEnsmjO2KIicIEic4jYpjLZoLxOTqLtbmic3XQ/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81cd-9858-fe8fabec0da0" class="">结果 3：基于自拟评分标准的强化学习（CaT-RL）优于监督微调（SFT）。尽管在处理不可验证输出时，SFT 是事实上的默认方法，但在图 5（右）中显示：当奖励来自自拟评分标准时，RL 效果更佳。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-813b-bdca-d92edc8c89cc" class="">结果 4：CaT 比单样本和选择基线模型能产生更好的参考估计。图 6 为在推理时间与其他方案进行了比较，结果表明 CaT 产生的参考估计最强，并且用途最广泛。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-8198-bd30-e8c4593ced8a" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCRYV7CQr3Ya7aib8SicHo4AicEGXiaM89HfuIQc8mOn5JpshJjGwTsvzMwg/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCRYV7CQr3Ya7aib8SicHo4AicEGXiaM89HfuIQc8mOn5JpshJjGwTsvzMwg/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8102-9791-d19b98365df8" class="">结果 5：CaT 会随着 rollout 数量 G 的增加而扩展。图 7（左）显示，在 MATH-500 上，扩展是单调的，而在 HealthBench 上，CaT 在大约 4 次 rollout 后达到平台期。</p></div><div style="display:contents" dir="ltr"><figure id="302eda88-78e7-81e6-b011-c39eda487862" class="image"><a href="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCxKicFkeriaXE6yb59uuBIzAmXRfKXmtGCM8QOreDdTeWUYIgNyxrxbqA/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"><img src="https://mmbiz.qpic.cn/sz_mmbiz_png/KmXPKA19gW8bjvK9EmRy92e0wUndibvGCxKicFkeriaXE6yb59uuBIzAmXRfKXmtGCM8QOreDdTeWUYIgNyxrxbqA/640?wx_fmt=png&amp;from=appmsg&amp;tp=webp&amp;wxfrom=5&amp;wx_lazy=1"/></a></figure></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81dc-9146-d3e183111aa6" class="">了解更多内容，请参考原论文。</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81e4-9b36-e080a3f48d71" class="">© THE END</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-81ba-b631-cd291a1f1a32" class="">转载请联系本公众号获得授权</p></div><div style="display:contents" dir="auto"><p id="302eda88-78e7-8194-8938-da75ab169731" class="">投稿或寻求报道：liyazhou@jiqizhixin.com</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

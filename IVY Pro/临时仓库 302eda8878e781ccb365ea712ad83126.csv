@@ -1,0 +1,4 @@
+﻿Name,Blocked by,Blocking,Created Date,Date,URL,关联项目,关联领域,我的想法,标签,状态,简介,类型
+突破后训练瓶颈？Meta超级智能实验室又一力作：CaT解决RL监督难题,,,2026年2月9日 14:01,,https://mp.weixin.qq.com/s/_WK8Vn3bhtrbqePsanKYEQ,,,,,待整理,CaT（Compute as Teacher）方法通过将推理计算转化为监督信号，解决了后训练中缺乏标注的问题，显著提升了多个模型的性能。该方法适用于不可验证的任务，如临床和创意写作，利用模型自身的推理过程生成高质量的监督信号。实验表明，CaT-RL在处理不可验证输出时表现优于传统的监督微调方法，并且自拟评分标准在奖励生成中有效。,文章
+A Mathematical Framework for Transformer Circuits,,,2026年2月9日 14:01,,https://transformer-circuits.pub/2021/framework/index.html,,工作提升 (https://www.notion.so/302eda8878e78101a714f5eda7e6c54e?pvs=21),,方法论 (https://www.notion.so/302eda8878e7810eb775ea23eef1f6ac?pvs=21),已入库,本文探讨了变换器电路的机制可解释性，重点研究了简单的注意力模型。通过反向工程，发现零层和一层模型可以直接从权重中提取大二元统计信息和跳三元模型，而两层模型则利用注意力头组合实现更复杂的算法，特别是引入了“归纳头”以增强上下文学习能力。研究表明，变换器的残差流具有线性结构，注意力头独立操作并通过残差流传递信息，未来的研究将进一步探讨更复杂模型的可解释性。,
+微博正文 - 微博,,,2026年2月9日 14:01,,https://weibo.com/1233486457/QnACdjBZX,,,,,待整理,,
